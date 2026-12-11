@@ -15,6 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="og-image.jpg">
 <meta name="theme-color" content="#FDF7F5">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600&family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
@@ -53,9 +54,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Almarai',system
 .card{position:relative;z-index:1;max-width:640px;margin:0 auto;background:var(--card);border-radius:26px;padding:clamp(38px,10vw,64px) clamp(20px,5.6vw,46px) clamp(44px,11vw,70px);box-shadow:0 40px 70px -55px rgba(168,95,107,.55);min-height:100vh}
 .card::before{content:'';position:absolute;inset:12px;border:1px solid rgba(194,133,141,.28);border-radius:18px;pointer-events:none}
 .card>*+*{margin-top:clamp(40px,8vw,58px)}
-[data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
-[data-reveal].in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;transition:none}.e-flap{transition:none}}
+.js [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.16,.84,.24,1),transform .8s cubic-bezier(.16,.84,.24,1)}
+.js [data-reveal].in{opacity:1;transform:none}
+.js [data-stagger]>*{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.16,.84,.24,1),transform .7s cubic-bezier(.16,.84,.24,1)}
+.js [data-stagger].in>*{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js [data-reveal],.js [data-reveal].in,.js [data-stagger]>*,.js [data-stagger].in>*{opacity:1;transform:none;transition:none}.e-flap{transition:none}}
 .sprig{position:absolute;width:104px;height:104px;color:var(--rose);opacity:.42;pointer-events:none}
 .sprig.tl{top:20px;left:18px;transform:scaleX(-1)}
 .sprig.br{bottom:18px;right:16px;transform:rotate(180deg)}
@@ -87,6 +90,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Almarai',system
 .btn.primary:hover{filter:brightness(1.03)}
 .count{text-align:center}
 .count-title{margin:0 0 18px;font-size:10.5px;letter-spacing:0;color:var(--rose)}
+.count-reveal{display:block;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;outline:none}
+.count-reveal:focus-visible .count-grid{outline:2px solid var(--rose);outline-offset:6px;border-radius:18px}
+.count-hint{display:block;margin-top:13px;font-size:11.5px;color:var(--muted);letter-spacing:0;transition:opacity .45s ease,transform .45s ease}
+.count-reveal[aria-expanded="true"] .count-hint{opacity:0;transform:translateY(-4px)}
+.cd b{transition:filter .5s cubic-bezier(.16,.84,.24,1),opacity .5s cubic-bezier(.16,.84,.24,1)}
+.cd span{transition:filter .5s cubic-bezier(.16,.84,.24,1),opacity .5s cubic-bezier(.16,.84,.24,1)}
+.js .count-reveal[aria-expanded="false"] .cd b{filter:blur(7px);opacity:.78}
+.js .count-reveal[aria-expanded="false"] .cd span{filter:blur(1.6px);opacity:.85}
+.count-fallback{display:none;margin:0;font-size:13px;color:var(--muted)}
 .count-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .cd{background:var(--blush);border-radius:14px;padding:14px 2px 10px}
 .cd b{display:block;font-family:'El Messiri',serif;font-size:clamp(22px,6.6vw,28px);font-weight:500;color:var(--rose-deep);font-variant-numeric:tabular-nums;line-height:1.2}
@@ -110,6 +122,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Almarai',system
   .events{grid-template-columns:1fr 1fr}
 }
 </style>
+<noscript><style>.intro{display:none!important}html.locked,html.locked body{overflow:auto!important}.count-reveal{display:none}.count-title{display:none}.count-fallback{display:block}.js [data-reveal],[data-reveal],[data-stagger]>*{opacity:1!important;transform:none!important;transition:none!important}</style></noscript>
 </head>
 <body>
 <div class="wc" aria-hidden="true"></div>
@@ -163,14 +176,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Almarai',system
     <p class="verse" data-reveal>﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾</p>
   </header>
 
-  <section class="families" data-reveal>
+  <section class="families" data-reveal data-stagger>
     <p class="fam">أفراح عائلات الحديدي وغزال</p>
     <p class="elder">وعنهم الحاج / <strong>كمال الحديدي</strong></p>
     <p class="elder">وعنهم الحاج / <strong>مسعد ربيع غزال</strong></p>
     <p class="lead">يتشرفان بدعوة سيادتكم لحضور حفل زفاف</p>
   </section>
 
-  <section class="couple" data-reveal>
+  <section class="couple" data-reveal data-stagger>
     <p class="role">الأستاذ /</p>
     <h1 class="name">مصطفى</h1>
     <p class="amp"><span></span><b>&amp;</b><span></span></p>
@@ -179,7 +192,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Almarai',system
   </section>
 
   <section class="events">
-    <article class="event" data-reveal>
+    <article class="event" data-reveal data-stagger>
       <p class="ev-label">حفل الزفاف</p>
       <p class="ev-day">الأحد</p>
       <p class="ev-date">١٧ يناير ٢٠٢٧</p>
@@ -190,7 +203,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Almarai',system
         <button class="btn" id="calBtn" type="button">إضافة الموعد للتقويم</button>
       </div>
     </article>
-    <article class="event" data-reveal>
+    <article class="event" data-reveal data-stagger>
       <p class="ev-label">حفل الحناء</p>
       <p class="ev-day">الجمعة</p>
       <p class="ev-date">١٥ يناير ٢٠٢٧</p>
@@ -202,23 +215,27 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Almarai',system
     </article>
   </section>
 
-  <section class="count" data-reveal>
-    <p class="count-title" id="countTitle">باقٍ على حفل الزفاف</p>
-    <div class="count-grid" id="countGrid" role="timer">
-      <div class="cd"><b id="cdDays">--</b><span>الأيام</span></div>
-      <div class="cd"><b id="cdHours">--</b><span>الساعات</span></div>
-      <div class="cd"><b id="cdMins">--</b><span>الدقائق</span></div>
-      <div class="cd"><b id="cdSecs">--</b><span>الثواني</span></div>
+  <section class="count" data-reveal data-stagger>
+    <p class="count-title">باقٍ على حفل الزفاف</p>
+    <div class="count-reveal" id="countReveal" role="button" tabindex="0" aria-expanded="false" aria-label="اضغط لكشف الوقت الباقي على حفل الزفاف">
+      <div class="count-grid" id="countGrid" role="timer">
+        <div class="cd"><b id="cdDays">--</b><span>الأيام</span></div>
+        <div class="cd"><b id="cdHours">--</b><span>الساعات</span></div>
+        <div class="cd"><b id="cdMins">--</b><span>الدقائق</span></div>
+        <div class="cd"><b id="cdSecs">--</b><span>الثواني</span></div>
+      </div>
+      <span class="count-hint" id="countHint">اضغط للكشف</span>
     </div>
     <p class="count-done" id="countDone" hidden>حان موعد حفل الزفاف بإذن الله تعالى</p>
+    <p class="count-fallback">الأحد ١٧ يناير ٢٠٢٧ بإذن الله تعالى</p>
   </section>
 
-  <section class="closing" data-reveal>
+  <section class="closing" data-reveal data-stagger>
     <p class="close-1">حضوركم يسعدنا ويزيد أفراحنا</p>
     <p class="close-2">ونسأل الله أن يبارك لهما ويجمع بينهما في خير.</p>
   </section>
 
-  <nav class="actions" data-reveal aria-label="خيارات الدعوة">
+  <nav class="actions" data-reveal data-stagger aria-label="خيارات الدعوة">
     <a class="btn primary" id="waBtn" href="#" target="_blank" rel="noopener noreferrer">مشاركة الدعوة عبر واتساب</a>
     <button class="btn" id="copyBtn" type="button">نسخ رابط الدعوة</button>
     <button class="btn" id="replayBtn" type="button">إعادة فتح الدعوة</button>
@@ -236,7 +253,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Almarai',system
 var root=document.documentElement;
 root.classList.add('js');
 var WEDDING=new Date('2027-01-17T19:00:00+02:00').getTime();
-var SHARE_MSG='يسعدنا دعوتكم لمشاركتنا فرحتنا بحفل زفاف مصطفى وشيماء. نتشرف بحضوركم';
+var SHARE_MSG='يسعدنا دعوتكم لمشاركتنا فرحتنا بحفل زفافنا (مصطفى ، قلب مصطفى❤️) .\nنتشرف بحضوركم . الفرحة هتكمل بيكم .';
 var CAL={title:'حفل زفاف مصطفى وشيماء',location:'قاعة المناسبات بمسجد السيدة رقية بالشعبية',start:'20270117',end:'20270118'};
 var AUDIO=['https://cdn.islamic.network/quran/audio/128/ar.alafasy/3430.mp3','https://cdn.islamic.network/quran/audio/128/ar.alafasy/2929.mp3','https://cdn.islamic.network/quran/audio/128/ar.alafasy/494.mp3'];
 function $(s,c){return (c||document).querySelector(s)}
@@ -259,17 +276,34 @@ function toggleAudio(){
   else{audio.pause();setAudioBtn('paused')}
 }
 var opened=false,io=null;
+function cascade(el){
+  var k=el.children;
+  for(var i=0;i<k.length;i++){k[i].style.transitionDelay=(Math.min(i,6)*70)+'ms'}
+}
+function clearCascade(el){
+  el.style.transitionDelay='';
+  var k=el.children;
+  for(var i=0;i<k.length;i++){k[i].style.transitionDelay=''}
+}
+function reveal(el,idx){
+  if(idx)el.style.transitionDelay=(Math.min(idx,3)*90)+'ms';
+  cascade(el);
+  el.classList.add('in');
+}
+function revealAll(){$$('[data-reveal]').forEach(function(e){clearCascade(e);cascade(e);e.classList.add('in')})}
 function revealStart(){
   var els=$$('[data-reveal]');
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  if(!els.length)return;
+  if(!('IntersectionObserver' in window)){revealAll();return}
   if(io)io.disconnect();
   io=new IntersectionObserver(function(en){
     en.filter(function(e){return e.isIntersecting})
       .sort(function(a,b){return a.boundingClientRect.top-b.boundingClientRect.top})
-      .forEach(function(e,i){e.target.style.transitionDelay=(Math.min(i,6)*90)+'ms';e.target.classList.add('in');io.unobserve(e.target)});
-  },{rootMargin:'0px 0px -6% 0px',threshold:0.1});
+      .forEach(function(e,i){reveal(e.target,i);io.unobserve(e.target)});
+  },{rootMargin:'0px 0px -8% 0px',threshold:0.12});
   els.forEach(function(e){io.observe(e)});
-  setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},2400);
+  // safety net: if nothing at all has appeared, the observer is not working - show everything
+  setTimeout(function(){if(!document.querySelector('[data-reveal].in'))revealAll()},3000);
 }
 function openInvite(){
   if(opened)return;opened=true;
@@ -286,7 +320,7 @@ function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤�
 function tick(){
   var d=WEDDING-Date.now();
   var c=$('#countGrid'),done=$('#countDone');
-  if(d<=0){if(c)c.hidden=true;if(done)done.hidden=false;return}
+  if(d<=0){if(c)c.hidden=true;if(done)done.hidden=false;var cr0=$('#countReveal');if(cr0)cr0.hidden=true;return}
   var s=Math.floor(d/1000);
   var D=$('#cdDays'),H=$('#cdHours'),M=$('#cdMins'),S=$('#cdSecs');
   if(D)D.textContent=ar(Math.floor(s/86400));
@@ -325,17 +359,29 @@ document.addEventListener('DOMContentLoaded',function(){
     env.addEventListener('click',openInvite);
     env.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvite()}});
   }
-  var wa=$('#waBtn');if(wa)wa.href='https://wa.me/?text='+encodeURIComponent(SHARE_MSG+' '+String(location.href).split('#')[0]);
+  var wa=$('#waBtn');if(wa)wa.href='https://wa.me/?text='+encodeURIComponent(SHARE_MSG+'\n'+window.location.href);
   var cb=$('#copyBtn');if(cb)cb.addEventListener('click',copyLink);
   var cal=$('#calBtn');if(cal)cal.addEventListener('click',downloadICS);
   var rp=$('#replayBtn');
   if(rp)rp.addEventListener('click',function(){
     root.classList.remove('opened','opening');root.classList.add('locked');opened=false;
-    $$('[data-reveal]').forEach(function(e){e.classList.remove('in');e.style.transitionDelay=''});
+    $$('[data-reveal]').forEach(function(e){e.classList.remove('in');clearCascade(e)});
     if(io)io.disconnect();
     window.scrollTo(0,0);
   });
   var ab=$('#audioBtn');if(ab)ab.addEventListener('click',toggleAudio);
+  var cr=$('#countReveal');
+  if(cr){
+    var clearCount=function(){
+      if(cr.getAttribute('aria-expanded')==='true')return;
+      cr.setAttribute('aria-expanded','true');
+      cr.setAttribute('aria-label','الوقت الباقي على حفل الزفاف');
+    };
+    cr.addEventListener('click',clearCount);
+    cr.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){e.preventDefault();clearCount()}
+    });
+  }
   tick();setInterval(tick,1000);
 });
 })();
